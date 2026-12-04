@@ -1,0 +1,50 @@
+{% extends "base.html" %} {% block title %}{{ job.title }} · JobBoard{% endblock
+%} {% block content %}
+<div class="detail-back">
+  <a href="{{ url_for('index') }}">← Back to opportunities</a>
+</div>
+<section class="detail-layout">
+  <article class="detail-main">
+    <div class="detail-company-row">
+      <div class="company-logo logo-2">{{ job.company_name[:1] }}</div>
+      <div>
+        <strong>{{ job.company_name }}</strong><small>{{ job.category }}</small>
+      </div>
+    </div>
+    <h1>{{ job.title }}</h1>
+    <div class="detail-tags">
+      <span>⌖ {{ job.location }}</span><span>◷ {{ job.job_type }}</span
+      ><span>✳ {{ job.experience }}</span>
+    </div>
+    <div class="detail-content">
+      <h2>About the role</h2>
+      <p>{{ job.description }}</p>
+      <h2>What you’ll do</h2>
+      <ul>
+        <li>Collaborate with teammates to deliver useful, reliable work.</li>
+        <li>
+          Communicate progress and ask questions when requirements are unclear.
+        </li>
+        <li>Learn the tools and practices used by the team.</li>
+      </ul>
+    </div>
+  </article>
+  <aside class="apply-card">
+    <small>COMPENSATION</small
+    ><strong class="salary-large">{{ job.salary or "Not specified" }}</strong
+    ><span class="muted">Estimated listing range</span>
+    <div class="apply-divider"></div>
+    <small>JOB TYPE</small><strong>{{ job.job_type }}</strong
+    ><small>EXPERIENCE</small><strong>{{ job.experience }}</strong
+    ><small>LOCATION</small><strong>{{ job.location }}</strong>
+    <form method="post" action="{{ url_for('apply', job_id=job.id) }}">
+      <button class="button button-dark button-full" type="submit">
+        Apply & track <span>↗</span>
+      </button>
+    </form>
+    <p class="apply-note">
+      Log in first to save this opportunity to your dashboard.
+    </p>
+  </aside>
+</section>
+{% endblock %}

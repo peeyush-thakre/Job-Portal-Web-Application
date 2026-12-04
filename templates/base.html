@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="JobBoard — discover roles and track your applications."
+    />
+    <title>{% block title %}JobBoard{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="brand" href="{{ url_for('index') }}"
+        ><span class="brand-mark">J</span> jobboard<span class="brand-dot"
+          >.</span
+        ></a
+      >
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Find jobs</a>
+        {% if current_user %}
+        <a href="{{ url_for('dashboard') }}">My dashboard</a>
+        <span class="nav-user">Hi, {{ current_user.split(' ')[0] }}</span>
+        <a class="nav-cta nav-cta-light" href="{{ url_for('logout') }}"
+          >Log out</a
+        >
+        {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a class="nav-cta" href="{{ url_for('register') }}"
+          >Get started <span>↗</span></a
+        >
+        {% endif %}
+      </div>
+    </nav>
+
+    <main class="page-shell">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="flash-stack">
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">
+          {{ message }}<button class="flash-close" aria-label="Dismiss">
+            ×
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="{{ url_for('index') }}"
+        ><span class="brand-mark">J</span> jobboard<span class="brand-dot"
+          >.</span
+        ></a
+      >
+      <span
+        >Find your next opportunity. Keep every application in one place.</span
+      >
+      <span>© 2026 JobBoard</span>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

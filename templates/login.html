@@ -1,0 +1,45 @@
+{% extends "base.html" %} {% block title %}Log in · JobBoard{% endblock %} {%
+block content %}
+<section class="auth-layout">
+  <div class="auth-aside">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span> GOOD TO HAVE YOU BACK
+    </div>
+    <h1>Your next move<br />is <span>waiting.</span></h1>
+    <p>
+      Pick up where you left off. Keep your search focused and your momentum
+      going.
+    </p>
+    <div class="auth-quote">
+      “Small steps every day lead to big career moves.”
+    </div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-card-icon">↗</div>
+    <h2>Welcome back</h2>
+    <p class="muted">Log in to manage your job search.</p>
+    <form method="post" class="stack-form">
+      <label
+        >Email address<input
+          type="email"
+          name="email"
+          placeholder="you@example.com"
+          required
+          autocomplete="email" /></label
+      ><label
+        >Password<input
+          type="password"
+          name="password"
+          placeholder="Your password"
+          required
+          autocomplete="current-password" /></label
+      ><button class="button button-dark button-full" type="submit">
+        Log in <span>↗</span>
+      </button>
+    </form>
+    <p class="auth-switch">
+      New to JobBoard? <a href="{{ url_for('register') }}">Create an account</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

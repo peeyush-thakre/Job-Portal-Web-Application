@@ -1,0 +1,89 @@
+{% extends "base.html" %} {% block title %}My dashboard · JobBoard{% endblock %}
+{% block content %}
+<section class="dashboard-header">
+  <div>
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span> YOUR PERSONAL WORKSPACE
+    </div>
+    <h1>Good things take <span>momentum.</span></h1>
+    <p class="muted">
+      Here’s where your opportunities stand. Keep going — you’ve got this.
+    </p>
+  </div>
+  <a class="button button-dark" href="{{ url_for('index') }}"
+    >Find more jobs <span>↗</span></a
+  >
+</section>
+<section class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-icon">▤</span><small>TOTAL APPLICATIONS</small
+    ><strong>{{ stats.total or 0 }}</strong
+    ><span class="stat-foot">Roles you’ve saved by applying</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon stat-green">✳</span><small>INTERVIEWS</small
+    ><strong>{{ stats.interviews or 0 }}</strong
+    ><span class="stat-foot">Opportunities moving forward</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon stat-orange">↗</span><small>NOT MOVING FORWARD</small
+    ><strong>{{ stats.rejected or 0 }}</strong
+    ><span class="stat-foot">Every step is experience</span>
+  </div>
+</section>
+<section class="applications-section">
+  <div class="section-heading compact">
+    <div>
+      <div class="eyebrow">KEEP AN EYE ON YOUR PROGRESS</div>
+      <h2>Your applications<span class="heading-period">.</span></h2>
+    </div>
+    <span class="result-count"
+      ><strong>{{ applications|length }}</strong><span>tracked</span></span
+    >
+  </div>
+  {% if applications %}
+  <div class="application-table-wrap">
+    <table class="application-table">
+      <thead>
+        <tr>
+          <th>ROLE & COMPANY</th>
+          <th>LOCATION</th>
+          <th>DATE APPLIED</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in applications %}
+        <tr>
+          <td>
+            <strong>{{ item.title }}</strong
+            ><small>{{ item.company_name }}</small>
+          </td>
+          <td>{{ item.location }}</td>
+          <td>{{ item.applied_at.strftime('%d %b %Y') }}</td>
+          <td>
+            <span
+              class="status status-{{ item.status|lower|replace(' ', '-') }}"
+              >{{ item.status }}</span
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state dashboard-empty">
+    <div class="empty-icon">↗</div>
+    <h3>Your next opportunity starts here</h3>
+    <p>
+      You haven’t tracked any applications yet. Explore roles and apply to add
+      them here.
+    </p>
+    <a class="button button-dark" href="{{ url_for('index') }}"
+      >Explore jobs <span>↗</span></a
+    >
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

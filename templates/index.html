@@ -1,0 +1,128 @@
+{% extends "base.html" %} {% block title %}Find your next role · JobBoard{%
+endblock %} {% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE
+    </div>
+    <h1>Find work that<br /><span>moves you forward.</span></h1>
+    <p class="hero-subtitle">
+      Explore opportunities from teams building what’s next. Your next great
+      role is closer than you think.
+    </p>
+    <div class="hero-proof">
+      <div class="avatar-stack"><i>AK</i><i>SM</i><i>RJ</i><b>+</b></div>
+      <span
+        ><strong>{{ total_jobs }} opportunities</strong> waiting to be
+        explored</span
+      >
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-orbit orbit-one"></div>
+    <div class="art-orbit orbit-two"></div>
+    <div class="art-card art-card-main">
+      <span class="art-card-icon">✳</span
+      ><span class="art-card-label">A better career</span
+      ><strong>Starts with<br />one search.</strong>
+      <div class="art-card-line"></div>
+      <small>Discover · Apply · Grow</small>
+    </div>
+    <div class="floating-tag tag-top">✦ New possibilities</div>
+    <div class="floating-tag tag-bottom">↗ Your next move</div>
+    <div class="art-spark spark-one">✳</div>
+    <div class="art-spark spark-two">✦</div>
+  </div>
+</section>
+
+<section class="search-panel">
+  <form class="search-form" action="{{ url_for('index') }}" method="get">
+    <label class="search-field"
+      ><span class="field-icon">⌕</span
+      ><span
+        ><small>WHAT ARE YOU LOOKING FOR?</small
+        ><input
+          name="q"
+          value="{{ q }}"
+          placeholder="Job title, keyword or company" /></span
+    ></label>
+    <span class="search-divider"></span>
+    <label class="search-field"
+      ><span class="field-icon">⌖</span
+      ><span
+        ><small>WHERE?</small
+        ><input
+          name="location"
+          value="{{ location }}"
+          placeholder="City or remote" /></span
+    ></label>
+    <button class="search-button" type="submit">
+      Search jobs <span>↗</span>
+    </button>
+  </form>
+</section>
+
+<section class="jobs-section">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">CURATED FOR YOUR NEXT MOVE</div>
+      <h2>Explore opportunities<span class="heading-period">.</span></h2>
+      <p class="muted">A few places where your skills can make a difference.</p>
+    </div>
+    <div class="result-count">
+      <strong>{{ jobs|length }}</strong><span>roles found</span>
+    </div>
+  </div>
+  <div class="filter-row">
+    <a
+      class="filter-chip {% if not selected_category %}active{% endif %}"
+      href="{{ url_for('index', q=q, location=location) }}"
+      >All roles</a
+    >
+    {% for cat in categories %}
+    <a
+      class="filter-chip {% if selected_category == cat %}active{% endif %}"
+      href="{{ url_for('index', q=q, location=location, category=cat) }}"
+      >{{ cat }}</a
+    >
+    {% endfor %}
+  </div>
+  {% if jobs %}
+  <div class="job-grid">
+    {% for job in jobs %}
+    <article class="job-card">
+      <div class="job-card-top">
+        <div class="company-logo logo-{{ loop.index0 % 4 }}">
+          {{ job.company_name[:1] }}
+        </div>
+        <span class="job-type">{{ job.job_type }}</span>
+      </div>
+      <div class="job-company">{{ job.company_name }}</div>
+      <h3>
+        <a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a>
+      </h3>
+      <p class="job-description">{{ job.description }}</p>
+      <div class="job-meta">
+        <span>⌖ {{ job.location }}</span><span>◷ {{ job.experience }}</span>
+      </div>
+      <div class="job-card-bottom">
+        <strong>{{ job.salary or "Salary not listed" }}</strong
+        ><a class="arrow-link" href="{{ url_for('job_detail', job_id=job.id) }}"
+          >View role <span>↗</span></a
+        >
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">⌕</div>
+    <h3>No roles found</h3>
+    <p>Try a different keyword or clear your filters.</p>
+    <a class="button button-dark" href="{{ url_for('index') }}"
+      >Clear filters</a
+    >
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
